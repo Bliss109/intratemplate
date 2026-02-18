@@ -1,81 +1,165 @@
-# IntraTemplate 🏢
+# WorkNest 🏢
 
-> **Multi-tenant Employee Intranet Portal Template**  
-> Built with Next.js 16, React 19, TypeScript & Microsoft Entra ID
-
-A production-ready, customizable employee portal system that supports unlimited organizations with isolated data and custom branding.
+> Multi-tenant Employee Portal SaaS — Built with Next.js, Spring Boot & Microsoft Entra ID
 
 ---
 
-## ✨ What is IntraTemplate?
+## What is WorkNest?
 
-IntraTemplate is a full-featured, multi-tenant employee intranet portal that organizations can use to:
-
-- 📢 Share announcements and company news
-- 📄 Centralize documents and downloads
-- ⚙️ Manage approval workflows
-- 💡 Collect and vote on ideas
-- 💼 Post internal job openings
-- 👥 Browse staff directory
-- 🎂 Celebrate team birthdays
-- 👤 Manage profiles and settings
-
-**Each tenant gets:**
-- Their own subdomain or custom domain
-- Isolated database and file storage
-- Custom colors, logo, and branding
-- Feature toggles based on tier (Free/Pro/Enterprise)
+WorkNest is a full-featured, multi-tenant employee intranet portal that organizations
+can use to centralize internal communications, documents, workflows, and engagement.
 
 ---
 
-## 🚀 Quick Start
+## Tech Stack
 
-```bash
-# 1. Clone or download this template
-cd /Documents/PersonalProjects/WebDev/IntraTemplate
+| Layer       | Technology                        |
+|-------------|-----------------------------------|
+| Frontend    | Next.js 14 (App Router)           |
+| Language    | TypeScript                        |
+| Styling     | CSS Modules + CSS Variables       |
+| Auth        | Microsoft Entra ID (OAuth2/JWT)   |
+| Backend     | Spring Boot                       |
+| Database    | Microsoft SQL Server              |
+| Jobs        | Python / Spring Boot              |
+| Storage     | Azure Blob Storage                |
+| Hosting     | Azure (App Service + Static Web)  |
 
-# 2. Set up GitHub
-./setup-github.sh
+---
 
-# 3. Install dependencies
-npm install
+## Project Structure
 
-# 4. Configure
-cd apps/web && cp .env.example .env.local
-
-# 5. Start development
-cd ../.. && npm run dev
+```
+worknest/
+├── apps/
+│   └── web/                  ← Next.js portal app
+│       ├── app/
+│       │   ├── (marketing)/  ← Public landing pages
+│       │   ├── (auth)/       ← Login, register
+│       │   ├── (portal)/     ← Authenticated portal
+│       │   └── (admin)/      ← Tenant admin panel
+│       ├── components/
+│       ├── lib/
+│       └── styles/
+├── packages/
+│   ├── config/               ← Shared types & presets
+│   └── utils/                ← Shared utilities
+└── backend/                  ← Spring Boot API
 ```
 
-**Open:** http://localhost:3000
+---
+
+## Core Modules
+
+### Free Tier
+- 📢 Announcements
+- 📄 Documents & Downloads
+- 👥 Staff Directory
+- ⚙️ Workflows & Approvals
+- 👤 Profile & Settings
+
+### Professional Tier
+- 💡 Innovation Hub
+- 💼 Job Board
+- 🎂 Birthdays
+- 🎨 Custom Branding
+- 🔕 Remove WorkNest Branding
+
+### Enterprise Tier
+- 🔐 SSO (Microsoft Entra ID / SAML)
+- 🌐 Custom Domain
+- 📊 Analytics
+- 🔑 API Access
+- 📋 Audit Logs
 
 ---
 
-## 🏗️ Tech Stack
+## Multi-Tenant Support
 
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | Next.js 16 (App Router) |
-| **Language** | TypeScript 5.9 |
-| **Styling** | CSS Modules + CSS Variables |
-| **Auth** | Microsoft Entra ID (OAuth2/JWT) |
-| **Backend** | Spring Boot 3.x |
-| **Database** | Microsoft SQL Server |
+WorkNest supports three tenant identification methods:
 
----
-
-## 📚 Documentation
-
-- [QUICKSTART.md](./QUICKSTART.md) - Get started in 5 minutes
-- [docs/INSTALLATION.md](./docs/INSTALLATION.md) - Detailed setup
-- [docs/CICD.md](./docs/CICD.md) - Deployment pipelines
+| Method       | Example                          |
+|--------------|----------------------------------|
+| Subdomain    | `acme.worknest.com`              |
+| Custom Domain| `portal.acme.com`                |
+| Path-based   | `worknest.com/acme`              |
 
 ---
 
-## 📄 License
+## Pricing Tiers
 
-MIT License - Free to use, modify, and distribute.
+| Tier         | Price            | Users    |
+|--------------|------------------|----------|
+| Free         | $0               | Up to 25 |
+| Professional | $6/user/month    | Up to 200|
+| Enterprise   | Custom           | Unlimited|
 
 ---
 
-**Built for organizations that need modern employee portals** ❤️
+## Getting Started
+
+### 1. Clone & Install
+```bash
+git clone https://github.com/you/worknest.git
+cd worknest
+npm install
+```
+
+### 2. Configure Environment
+```bash
+cd apps/web
+cp .env.example .env.local
+# Edit .env.local with your values
+```
+
+### 3. Set Default Tenant
+```bash
+# In .env.local
+NEXT_PUBLIC_DEFAULT_TENANT=creditabank  # or techco, demo
+```
+
+### 4. Run Development Server
+```bash
+npm run dev
+# Open http://localhost:3000
+```
+
+---
+
+## Industry Presets
+
+WorkNest ships with pre-configured setups for:
+
+- 🏦 **Banking & Finance** — Default: Credit A Bank demo
+- 💻 **Technology** — Default: TechCo demo
+- 🏥 **Healthcare** — Clinical departments, care workflows
+- 🎓 **Education** — Academic departments, staff tools
+- 🏢 **Generic** — Neutral demo for any industry
+
+---
+
+## Demo Tenants
+
+| Tenant        | URL (Dev)                    | Tier         |
+|---------------|------------------------------|--------------|
+| Credit A Bank | localhost:3000?t=creditabank | Enterprise   |
+| TechCo        | localhost:3000?t=techco      | Professional |
+| Demo          | localhost:3000?t=demo        | Free         |
+
+---
+
+## Backend (Spring Boot)
+
+See `/backend/README.md` for API documentation.
+
+API base: `http://localhost:8080/api`
+
+---
+
+## License
+
+MIT — Free to use, modify and distribute.
+
+---
+
+Built with ❤️ using WorkNest

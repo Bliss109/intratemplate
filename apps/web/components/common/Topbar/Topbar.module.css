@@ -1,0 +1,396 @@
+/* apps/web/components/common/TopBar/TopBar.module.css */
+
+.topBar {
+  position: sticky;
+  top: 0;
+  height: var(--wn-topbar-height);
+  background: var(--wn-surface);
+  border-bottom: 1px solid var(--wn-border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+  z-index: var(--wn-z-sticky);
+  flex-shrink: 0;
+}
+
+/* ─── Search ─────────────────────────────────────────────── */
+.searchWrapper {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.875rem;
+  color: var(--wn-text-hint);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  background: var(--wn-bg);
+  border: 2px solid transparent;
+  border-radius: var(--wn-radius-full);
+  padding: 0 2.5rem 0 2.75rem;
+  font-size: 0.9375rem;
+  color: var(--wn-text-primary);
+  transition: var(--wn-transition);
+}
+
+.searchInput::placeholder {
+  color: var(--wn-text-hint);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--wn-primary);
+  background: var(--wn-surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wn-primary) 12%, transparent);
+}
+
+.searchKbd {
+  position: absolute;
+  right: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--wn-text-hint);
+  background: var(--wn-border);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--wn-radius-sm);
+  font-family: var(--wn-font-mono);
+}
+
+/* ─── Actions ────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.iconBtn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--wn-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wn-text-secondary);
+  transition: var(--wn-transition);
+}
+
+.iconBtn:hover {
+  background: var(--wn-bg);
+  color: var(--wn-text-primary);
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  background: var(--wn-error);
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: var(--wn-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+  border: 2px solid var(--wn-surface);
+}
+
+/* ─── Notifications Dropdown ─────────────────────────────── */
+.notificationWrapper {
+  position: relative;
+}
+
+.notificationsDropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: 340px;
+  background: var(--wn-surface);
+  border: 1px solid var(--wn-border);
+  border-radius: var(--wn-radius-lg);
+  box-shadow: var(--wn-shadow-xl);
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+  z-index: var(--wn-z-dropdown);
+}
+
+.dropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--wn-border);
+}
+
+.dropdownHeader h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+}
+
+.markAllRead {
+  font-size: 0.8125rem;
+  color: var(--wn-primary);
+  font-weight: 500;
+  transition: var(--wn-transition);
+}
+
+.markAllRead:hover {
+  color: var(--wn-primary-dark);
+}
+
+.notificationList {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.875rem 1.25rem;
+  transition: var(--wn-transition);
+  cursor: pointer;
+}
+
+.notificationItem:hover {
+  background: var(--wn-bg);
+}
+
+.notifIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--wn-radius);
+  background: var(--wn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.notifContent p {
+  font-size: 0.875rem;
+  color: var(--wn-text-primary);
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.notifContent span {
+  font-size: 0.75rem;
+  color: var(--wn-text-hint);
+}
+
+.viewAllNotifs {
+  display: block;
+  text-align: center;
+  padding: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--wn-primary);
+  border-top: 1px solid var(--wn-border);
+  transition: var(--wn-transition);
+}
+
+.viewAllNotifs:hover {
+  background: var(--wn-bg);
+  color: var(--wn-primary-dark);
+}
+
+/* ─── User Menu ──────────────────────────────────────────── */
+.userWrapper {
+  position: relative;
+}
+
+.userBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  border-radius: var(--wn-radius-full);
+  transition: var(--wn-transition);
+}
+
+.userBtn:hover {
+  background: var(--wn-bg);
+}
+
+.userAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--wn-radius-full);
+  object-fit: cover;
+}
+
+.userInitials {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--wn-radius-full);
+  background: linear-gradient(135deg, var(--wn-primary), var(--wn-primary-dark));
+  color: var(--wn-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.userName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+  white-space: nowrap;
+}
+
+.userRole {
+  font-size: 0.75rem;
+  color: var(--wn-text-hint);
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  color: var(--wn-text-hint);
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* ─── User Dropdown ──────────────────────────────────────── */
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: 240px;
+  background: var(--wn-surface);
+  border: 1px solid var(--wn-border);
+  border-radius: var(--wn-radius-lg);
+  box-shadow: var(--wn-shadow-xl);
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+  z-index: var(--wn-z-dropdown);
+}
+
+.userDropdownHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--wn-bg);
+}
+
+.userDropdownAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--wn-radius-full);
+  background: linear-gradient(135deg, var(--wn-primary), var(--wn-primary-dark));
+  color: var(--wn-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.userDropdownName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+}
+
+.userDropdownDept {
+  font-size: 0.8125rem;
+  color: var(--wn-text-hint);
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: var(--wn-border);
+  margin: 0.375rem 0;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--wn-text-secondary);
+  text-decoration: none;
+  transition: var(--wn-transition);
+  width: 100%;
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  background: var(--wn-bg);
+  color: var(--wn-text-primary);
+}
+
+.signOut {
+  color: var(--wn-error) !important;
+}
+
+.signOut:hover {
+  background: var(--wn-error-bg) !important;
+}
+
+/* ─── Backdrop ───────────────────────────────────────────── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--wn-z-dropdown) - 1);
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .topBar {
+    padding: 0 1rem 0 4rem;
+  }
+
+  .userInfo {
+    display: none;
+  }
+
+  .searchInput {
+    font-size: 0.875rem;
+  }
+
+  .notificationsDropdown,
+  .userDropdown {
+    position: fixed;
+    top: var(--wn-topbar-height);
+    right: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

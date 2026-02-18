@@ -1,0 +1,118 @@
+/* apps/web/styles/theme.css */
+/* 
+  CSS custom properties are set dynamically 
+  per tenant in the root layout via inline <style>.
+  This file provides the fallback defaults.
+*/
+
+:root {
+  /* ─── Brand Colors ───────────────────────────────────── */
+  --wn-primary:       #2196f3;
+  --wn-primary-dark:  #1976d2;
+  --wn-primary-light: #64b5f6;
+  --wn-secondary:     #ff9800;
+  --wn-accent:        #00bcd4;
+
+  /* ─── Module Colors ──────────────────────────────────── */
+  --wn-module-innovation:   #9c27b0;
+  --wn-module-jobs:         #2196f3;
+  --wn-module-announcements:#f44336;
+  --wn-module-documents:    #4caf50;
+  --wn-module-workflows:    #ff9800;
+  --wn-module-birthdays:    #e91e63;
+  --wn-module-directory:    #607d8b;
+
+  /* ─── Surfaces ───────────────────────────────────────── */
+  --wn-bg:           #f5f5f5;
+  --wn-surface:      #ffffff;
+  --wn-surface-hover:#fafafa;
+  --wn-border:       #e0e0e0;
+  --wn-border-light: #f0f0f0;
+
+  /* ─── Text ───────────────────────────────────────────── */
+  --wn-text-primary:   #333333;
+  --wn-text-secondary: #666666;
+  --wn-text-hint:      #999999;
+  --wn-text-inverse:   #ffffff;
+
+  /* ─── Status ─────────────────────────────────────────── */
+  --wn-success: #4caf50;
+  --wn-warning: #ff9800;
+  --wn-error:   #f44336;
+  --wn-info:    #2196f3;
+
+  /* ─── Status Backgrounds ─────────────────────────────── */
+  --wn-success-bg: #e8f5e9;
+  --wn-warning-bg: #fff3e0;
+  --wn-error-bg:   #ffebee;
+  --wn-info-bg:    #e3f2fd;
+
+  /* ─── Typography ─────────────────────────────────────── */
+  --wn-font:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wn-font-size: 16px;
+  --wn-font-mono: 'Fira Code', 'Courier New', monospace;
+
+  /* ─── Spacing ────────────────────────────────────────── */
+  --wn-space-xs:  0.25rem;   /* 4px  */
+  --wn-space-sm:  0.5rem;    /* 8px  */
+  --wn-space-md:  1rem;      /* 16px */
+  --wn-space-lg:  1.5rem;    /* 24px */
+  --wn-space-xl:  2rem;      /* 32px */
+  --wn-space-2xl: 3rem;      /* 48px */
+
+  /* ─── Border Radius ──────────────────────────────────── */
+  --wn-radius:    8px;
+  --wn-radius-sm: 4px;
+  --wn-radius-lg: 12px;
+  --wn-radius-xl: 16px;
+  --wn-radius-full: 9999px;
+
+  /* ─── Shadows ────────────────────────────────────────── */
+  --wn-shadow:    0 2px 8px rgba(0,0,0,0.08);
+  --wn-shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+  --wn-shadow-xl: 0 8px 32px rgba(0,0,0,0.16);
+
+  /* ─── Transitions ────────────────────────────────────── */
+  --wn-transition:      all 0.2s ease;
+  --wn-transition-slow: all 0.3s ease;
+
+  /* ─── Layout ─────────────────────────────────────────── */
+  --wn-sidebar-width:     260px;
+  --wn-sidebar-collapsed: 72px;
+  --wn-topbar-height:     64px;
+  --wn-content-max:       1400px;
+
+  /* ─── Z-Index Scale ──────────────────────────────────── */
+  --wn-z-base:    0;
+  --wn-z-raised:  10;
+  --wn-z-dropdown:100;
+  --wn-z-sticky:  200;
+  --wn-z-overlay: 300;
+  --wn-z-modal:   400;
+  --wn-z-toast:   500;
+}
+
+/* ─── Dark mode support (future) ────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --wn-bg:           #121212;
+    --wn-surface:      #1e1e1e;
+    --wn-surface-hover:#252525;
+    --wn-border:       #333333;
+    --wn-border-light: #2a2a2a;
+    --wn-text-primary:  #f5f5f5;
+    --wn-text-secondary:#b0b0b0;
+    --wn-text-hint:     #707070;
+  }
+}
+
+[data-theme="dark"] {
+  --wn-bg:           #121212;
+  --wn-surface:      #1e1e1e;
+  --wn-surface-hover:#252525;
+  --wn-border:       #333333;
+  --wn-border-light: #2a2a2a;
+  --wn-text-primary:  #f5f5f5;
+  --wn-text-secondary:#b0b0b0;
+  --wn-text-hint:     #707070;
+}

@@ -7,20 +7,24 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace=apps/web",
-    "build": "npm run build --workspace=apps/web",
-    "start": "npm run start --workspace=apps/web",
-    "lint": "npm run lint --workspace=apps/web",
-    "type-check": "npm run type-check --workspace=apps/web",
-    "test": "npm run test --workspace=apps/web",
+    "dev": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/web run build",
+    "start": "npm --workspace=apps/web run start",
+    "lint": "npm --workspace=apps/web run lint",
+    "type-check": "npm --workspace=apps/web run type-check",
+    "test": "npm --workspace=apps/web run test",
     "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/.next",
-    "install:all": "npm install"
+    "install:all": "npm install",
+    "prepare": "husky install"
   },
   "engines": {
     "node": ">=20.0.0",
     "npm": ">=10.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "eslint": "^8.52.0",
+    "prettier": "^3.0.0",
+    "husky": "^9.0.3"
   }
 }

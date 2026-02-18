@@ -1,0 +1,447 @@
+/* apps/web/app/(portal)/dashboard/dashboard.module.css */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: var(--wn-content-max);
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ─── Welcome Banner ─────────────────────────────────────── */
+.welcomeBanner {
+  background: linear-gradient(135deg, var(--wn-primary) 0%, var(--wn-primary-dark) 100%);
+  border-radius: var(--wn-radius-xl);
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--wn-text-inverse);
+  overflow: hidden;
+  position: relative;
+}
+
+.welcomeBanner::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -5%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.welcomeText h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--wn-text-inverse);
+  margin-bottom: 0.5rem;
+}
+
+.welcomeText p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9375rem;
+}
+
+.welcomeDate {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.dateDay {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+}
+
+.dateMonthYear {
+  display: flex;
+  flex-direction: column;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ─── Quick Stats ────────────────────────────────────────── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.statCard {
+  background: var(--wn-surface);
+  border: 1px solid var(--wn-border);
+  border-radius: var(--wn-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  transition: var(--wn-transition);
+}
+
+.statCard:hover {
+  border-color: var(--wn-primary);
+  box-shadow: var(--wn-shadow);
+  transform: translateY(-2px);
+}
+
+.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--wn-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.statInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.statLabel {
+  font-size: 0.8125rem;
+  color: var(--wn-text-hint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statArrow {
+  color: var(--wn-text-hint);
+  flex-shrink: 0;
+}
+
+/* ─── Content Grid ───────────────────────────────────────── */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+/* ─── Modules Section ────────────────────────────────────── */
+.modulesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionHeader h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+}
+
+.modulesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.moduleCard {
+  background: var(--wn-surface);
+  border: 1px solid var(--wn-border);
+  border-radius: var(--wn-radius-lg);
+  padding: 1.5rem 1.25rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  transition: var(--wn-transition-slow);
+}
+
+.moduleCard:hover {
+  border-color: var(--wn-primary);
+  box-shadow: var(--wn-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.moduleIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--wn-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moduleLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+}
+
+.moduleDesc {
+  font-size: 0.8125rem;
+  color: var(--wn-text-hint);
+  line-height: 1.4;
+}
+
+/* ─── Right Column ───────────────────────────────────────── */
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ─── Widgets ────────────────────────────────────────────── */
+.widget {
+  background: var(--wn-surface);
+  border: 1px solid var(--wn-border);
+  border-radius: var(--wn-radius-lg);
+  overflow: hidden;
+}
+
+.widgetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--wn-border-light);
+}
+
+.widgetHeader h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+}
+
+.viewAll {
+  font-size: 0.8125rem;
+  color: var(--wn-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--wn-transition);
+}
+
+.viewAll:hover {
+  color: var(--wn-primary-dark);
+}
+
+/* ─── Activity ───────────────────────────────────────────── */
+.activityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--wn-border-light);
+  transition: var(--wn-transition);
+}
+
+.activityItem:last-child {
+  border-bottom: none;
+}
+
+.activityItem:hover {
+  background: var(--wn-bg);
+}
+
+.activityIcon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.activityContent p {
+  font-size: 0.875rem;
+  color: var(--wn-text-primary);
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.activityContent span {
+  font-size: 0.75rem;
+  color: var(--wn-text-hint);
+}
+
+/* ─── Birthdays ──────────────────────────────────────────── */
+.birthdayList {
+  display: flex;
+  flex-direction: column;
+}
+
+.birthdayItem {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--wn-border-light);
+  transition: var(--wn-transition);
+}
+
+.birthdayItem:last-child {
+  border-bottom: none;
+}
+
+.birthdayItem:hover {
+  background: var(--wn-bg);
+}
+
+.birthdayAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.birthdayInfo {
+  flex: 1;
+}
+
+.birthdayInfo p {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--wn-text-primary);
+  margin-bottom: 0.125rem;
+}
+
+.birthdayInfo span {
+  font-size: 0.75rem;
+  color: var(--wn-text-hint);
+}
+
+.birthdayDate {
+  font-size: 0.8125rem;
+  color: var(--wn-text-hint);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* ─── Ideas ──────────────────────────────────────────────── */
+.ideaList {
+  display: flex;
+  flex-direction: column;
+}
+
+.ideaItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--wn-border-light);
+  transition: var(--wn-transition);
+}
+
+.ideaItem:last-child {
+  border-bottom: none;
+}
+
+.ideaItem:hover {
+  background: var(--wn-bg);
+}
+
+.ideaVotes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  flex-shrink: 0;
+  min-width: 36px;
+}
+
+.ideaVotes span {
+  color: var(--wn-success);
+  font-size: 0.75rem;
+}
+
+.ideaVotes strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--wn-text-primary);
+}
+
+.ideaItem p {
+  font-size: 0.875rem;
+  color: var(--wn-text-primary);
+  line-height: 1.4;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modulesGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .welcomeBanner {
+    padding: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .welcomeText h1 {
+    font-size: 1.5rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modulesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modulesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

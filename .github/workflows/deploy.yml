@@ -1,0 +1,213 @@
+name: Deploy Production
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+# Prevent parallel production deploys
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+env:
+  AZURE_WEBAPP_NAME: worknest-prod
+  AZURE_API_NAME: worknest-api-prod
+  NODE_VERSION: '22'
+  JAVA_VERSION: '21'
+
+jobs:
+
+# ─────────────────────────────────────────────
+# 1️⃣ Pre-Deployment Validation
+# ─────────────────────────────────────────────
+  pre-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Validate tag (if present)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          TAG=${GITHUB_REF#refs/tags/}
+          echo "Deploying version: $TAG"
+
+      - name: Block direct commits to main
+        if: github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/')
+        run: echo "Production deploy from main branch"
+
+# ─────────────────────────────────────────────
+# 2️⃣ Azure Login (shared dependency)
+# ─────────────────────────────────────────────
+  azure-login:
+    runs-on: ubuntu-latest
+    needs: pre-deploy
+
+    steps:
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+# ─────────────────────────────────────────────
+# 3️⃣ Backup Database
+# ─────────────────────────────────────────────
+  backup-db:
+    runs-on: ubuntu-latest
+    needs: azure-login
+    timeout-minutes: 15
+
+    steps:
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Backup database
+        run: |
+          az sql db export \
+            --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
+            --server ${{ secrets.AZURE_SQL_SERVER }} \
+            --name worknest-prod \
+            --admin-user ${{ secrets.DATABASE_ADMIN_USER }} \
+            --admin-password ${{ secrets.DATABASE_ADMIN_PASSWORD }} \
+            --storage-key ${{ secrets.AZURE_STORAGE_KEY }} \
+            --storage-key-type StorageAccessKey \
+            --storage-uri "https://worknestbackups.blob.core.windows.net/backups/prod-$(date +%Y%m%d-%H%M%S).bacpac"
+
+# ─────────────────────────────────────────────
+# 4️⃣ Deploy Frontend (Blue-Green)
+# ─────────────────────────────────────────────
+  deploy-frontend:
+    runs-on: ubuntu-latest
+    needs: backup-db
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Build frontend
+        run: npm run build --workspace=apps/web
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.PROD_API_URL }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET_PROD }}
+
+      - name: Deploy to Azure (Green slot)
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_PROD }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: "apps/web"
+          skip_app_build: true
+          deployment_environment: "green"
+
+      - name: Swap frontend slots
+        run: |
+          az webapp deployment slot swap \
+            --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
+            --name ${{ env.AZURE_WEBAPP_NAME }} \
+            --slot green \
+            --target-slot production
+
+# ─────────────────────────────────────────────
+# 5️⃣ Deploy Backend (Blue-Green)
+# ─────────────────────────────────────────────
+  deploy-backend:
+    runs-on: ubuntu-latest
+    needs: backup-db
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - uses: actions/setup-java@v3
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: Build backend
+        run: cd backend && mvn clean package -DskipTests
+
+      - name: Deploy to staging slot
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ env.AZURE_API_NAME }}
+          slot-name: staging
+          publish-profile: ${{ secrets.AZURE_APP_SERVICE_PUBLISH_PROFILE_PROD_STAGING }}
+          package: backend/target/*.jar
+
+      - name: Swap backend slots
+        run: |
+          az webapp deployment slot swap \
+            --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
+            --name ${{ env.AZURE_API_NAME }} \
+            --slot staging \
+            --target-slot production
+
+# ─────────────────────────────────────────────
+# 6️⃣ Health Checks
+# ─────────────────────────────────────────────
+  health-check:
+    runs-on: ubuntu-latest
+    needs: [deploy-frontend, deploy-backend]
+    timeout-minutes: 10
+
+    steps:
+      - name: Wait for stabilization
+        run: sleep 30
+
+      - name: Frontend check
+        run: curl -f https://app.worknest.com
+
+      - name: Backend check
+        run: curl -f https://api.worknest.com/health
+
+# ─────────────────────────────────────────────
+# 7️⃣ Rollback (Auto on Failure)
+# ─────────────────────────────────────────────
+  rollback:
+    runs-on: ubuntu-latest
+    needs: health-check
+    if: failure()
+
+    steps:
+      - uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Rollback frontend
+        run: |
+          az webapp deployment slot swap \
+            --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
+            --name ${{ env.AZURE_WEBAPP_NAME }} \
+            --slot production \
+            --target-slot green
+
+      - name: Rollback backend
+        run: |
+          az webapp deployment slot swap \
+            --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }} \
+            --name ${{ env.AZURE_API_NAME }} \
+            --slot production \
+            --target-slot staging

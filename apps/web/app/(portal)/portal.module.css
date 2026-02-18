@@ -1,0 +1,43 @@
+/* apps/web/app/(portal)/portal.module.css */
+
+.portalLayout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--wn-bg);
+}
+
+.mainArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* prevent flex overflow */
+  margin-left: 260px; /* sidebar width */
+  transition: margin-left 0.3s ease;
+}
+
+.mainArea.collapsed {
+  margin-left: 72px;
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .mainArea {
+    margin-left: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainArea {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}
