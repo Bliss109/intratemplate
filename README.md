@@ -142,7 +142,7 @@ WorkNest ships with pre-configured setups for:
 
 | Tenant        | URL (Dev)                    | Tier         |
 |---------------|------------------------------|--------------|
-| Credit A Bank | localhost:3000?t=creditabank | Enterprise   |
+| ABC Bank   | localhost:3000?t=creditabank | Enterprise   |
 | TechCo        | localhost:3000?t=techco      | Professional |
 | Demo          | localhost:3000?t=demo        | Free         |
 
