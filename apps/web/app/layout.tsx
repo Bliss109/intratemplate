@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { headers } from 'next/headers';
 import type { CSSProperties } from 'react';
-import { getTenantConfig, getTenantSlugFromHeaders, generateThemeCssVariables } from '@/lib/tenant';
+import { getTenantConfig, getTenantSlugFromHeaders, generateThemeCssVariables } from '@/lib/types/tenant';
 import { TenantProvider } from '../components/providers/TenantProvider';
 import '@/styles/globals.css';
 import '@/styles/theme.css';
