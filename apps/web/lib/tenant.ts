@@ -211,6 +211,57 @@ export function generateThemeStyle(config: TenantConfig): string {
   return generateCSSVariables(config.theme);
 }
 
+/**
+ * Generate CSS variable map for React style prop
+ * Used in root layout to avoid hydration mismatches from inline style text nodes
+ */
+export function generateThemeCssVariables(
+  config: TenantConfig
+): Record<string, string> {
+  const { theme } = config;
+
+  return {
+    '--wn-primary': theme.colors.primary,
+    '--wn-primary-dark': theme.colors.primaryDark,
+    '--wn-primary-light': theme.colors.primaryLight,
+    '--wn-secondary': theme.colors.secondary,
+    '--wn-accent': theme.colors.accent,
+
+    '--wn-module-innovation': theme.modules.innovation,
+    '--wn-module-jobs': theme.modules.jobs,
+    '--wn-module-announcements': theme.modules.announcements,
+    '--wn-module-documents': theme.modules.documents,
+    '--wn-module-workflows': theme.modules.workflows,
+    '--wn-module-birthdays': theme.modules.birthdays,
+    '--wn-module-directory': theme.modules.directory,
+
+    '--wn-bg': theme.surfaces.background,
+    '--wn-surface': theme.surfaces.surface,
+    '--wn-surface-hover': theme.surfaces.surfaceHover,
+    '--wn-border': theme.surfaces.border,
+    '--wn-border-light': theme.surfaces.borderLight,
+
+    '--wn-text-primary': theme.text.primary,
+    '--wn-text-secondary': theme.text.secondary,
+    '--wn-text-hint': theme.text.hint,
+    '--wn-text-inverse': theme.text.inverse,
+
+    '--wn-success': theme.status.success,
+    '--wn-warning': theme.status.warning,
+    '--wn-error': theme.status.error,
+    '--wn-info': theme.status.info,
+
+    '--wn-font': theme.typography.fontFamily,
+    '--wn-font-size': theme.typography.fontSize,
+    '--wn-radius': theme.borderRadius,
+    '--wn-radius-lg': theme.borderRadiusLarge,
+
+    '--wn-shadow': '0 2px 8px rgba(0,0,0,0.08)',
+    '--wn-shadow-lg': '0 4px 16px rgba(0,0,0,0.12)',
+    '--wn-shadow-xl': '0 8px 32px rgba(0,0,0,0.16)'
+  };
+}
+
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 export function formatCurrency(

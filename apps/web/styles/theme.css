@@ -1,118 +1,370 @@
 /* apps/web/styles/theme.css */
-/* 
-  CSS custom properties are set dynamically 
-  per tenant in the root layout via inline <style>.
-  This file provides the fallback defaults.
+/*
+  TOKEN ARCHITECTURE — THREE TIERS
+  ─────────────────────────────────────────────────────────────────
+  Tier 1 · TENANT   → Set dynamically per tenant in root layout
+                       These are the only vars clients ever touch
+  Tier 2 · SEMANTIC → Derived from Tier 1. Drive actual component styles.
+                       Clients rarely touch these.
+  Tier 3 · FIXED    → Never changes per tenant. Spacing, radius, type scale,
+                       z-index, motion. Design system integrity.
+  ─────────────────────────────────────────────────────────────────
+  All component styles must reference Tier 2 or Tier 3 tokens only.
+  Never hardcode hex values in components.
 */
 
 :root {
-  /* ─── Brand Colors ───────────────────────────────────── */
-  --wn-primary:       #2196f3;
-  --wn-primary-dark:  #1976d2;
-  --wn-primary-light: #64b5f6;
-  --wn-secondary:     #ff9800;
-  --wn-accent:        #00bcd4;
 
-  /* ─── Module Colors ──────────────────────────────────── */
-  --wn-module-innovation:   #9c27b0;
-  --wn-module-jobs:         #2196f3;
-  --wn-module-announcements:#f44336;
-  --wn-module-documents:    #4caf50;
-  --wn-module-workflows:    #ff9800;
-  --wn-module-birthdays:    #e91e63;
-  --wn-module-directory:    #607d8b;
+  /* ═══════════════════════════════════════════════════════════════
+     TIER 1 · TENANT BRAND  (overridden per tenant)
+  ═══════════════════════════════════════════════════════════════ */
 
-  /* ─── Surfaces ───────────────────────────────────────── */
-  --wn-bg:           #f5f5f5;
-  --wn-surface:      #ffffff;
-  --wn-surface-hover:#fafafa;
-  --wn-border:       #e0e0e0;
-  --wn-border-light: #f0f0f0;
+  /* Primary brand color — the ONE color clients set */
+  --wn-brand-primary:        #1a56db;
+  --wn-brand-primary-dark:   #1341b0;
+  --wn-brand-primary-light:  #3b82f6;
+  --wn-brand-primary-rgb:    26, 86, 219;   /* for rgba() usage */
 
-  /* ─── Text ───────────────────────────────────────────── */
-  --wn-text-primary:   #333333;
-  --wn-text-secondary: #666666;
-  --wn-text-hint:      #999999;
-  --wn-text-inverse:   #ffffff;
+  /* Sidebar — clients can choose branded (dark) or neutral (light) */
+  --wn-brand-sidebar-bg:     #0f1623;
+  --wn-brand-sidebar-text:   #c9d1e0;
+  --wn-brand-sidebar-text-muted: #5a6478;
+  --wn-brand-sidebar-active-bg:  rgba(255, 255, 255, 0.08);
+  --wn-brand-sidebar-active-text: #ffffff;
+  --wn-brand-sidebar-accent: var(--wn-brand-primary-light);
 
-  /* ─── Status ─────────────────────────────────────────── */
-  --wn-success: #4caf50;
-  --wn-warning: #ff9800;
-  --wn-error:   #f44336;
-  --wn-info:    #2196f3;
+  /* Logo & wordmark */
+  --wn-brand-logo-url:       none;
+  --wn-brand-name:           'Nexus';       /* fallback text logo */
 
-  /* ─── Status Backgrounds ─────────────────────────────── */
-  --wn-success-bg: #e8f5e9;
-  --wn-warning-bg: #fff3e0;
-  --wn-error-bg:   #ffebee;
-  --wn-info-bg:    #e3f2fd;
+  /* Optional: custom font injection point */
+  --wn-brand-font-display:   'Segoe UI', system-ui, sans-serif;
 
-  /* ─── Typography ─────────────────────────────────────── */
-  --wn-font:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --wn-font-size: 16px;
-  --wn-font-mono: 'Fira Code', 'Courier New', monospace;
 
-  /* ─── Spacing ────────────────────────────────────────── */
-  --wn-space-xs:  0.25rem;   /* 4px  */
-  --wn-space-sm:  0.5rem;    /* 8px  */
-  --wn-space-md:  1rem;      /* 16px */
-  --wn-space-lg:  1.5rem;    /* 24px */
-  --wn-space-xl:  2rem;      /* 32px */
-  --wn-space-2xl: 3rem;      /* 48px */
+  /* ═══════════════════════════════════════════════════════════════
+     TIER 2 · SEMANTIC  (derived from Tier 1, drive components)
+  ═══════════════════════════════════════════════════════════════ */
 
-  /* ─── Border Radius ──────────────────────────────────── */
-  --wn-radius:    8px;
-  --wn-radius-sm: 4px;
-  --wn-radius-lg: 12px;
-  --wn-radius-xl: 16px;
-  --wn-radius-full: 9999px;
+  /* ─── Interactive ───────────────────────────────────────────── */
+  --wn-interactive:          var(--wn-brand-primary);
+  --wn-interactive-dark:     var(--wn-brand-primary-dark);
+  --wn-interactive-light:    var(--wn-brand-primary-light);
+  --wn-interactive-bg:       rgba(var(--wn-brand-primary-rgb), 0.08);
+  --wn-interactive-bg-hover: rgba(var(--wn-brand-primary-rgb), 0.14);
+  --wn-focus-ring:           0 0 0 3px rgba(var(--wn-brand-primary-rgb), 0.28);
+  --wn-selection-bg:         rgba(var(--wn-brand-primary-rgb), 0.15);
 
-  /* ─── Shadows ────────────────────────────────────────── */
-  --wn-shadow:    0 2px 8px rgba(0,0,0,0.08);
-  --wn-shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
-  --wn-shadow-xl: 0 8px 32px rgba(0,0,0,0.16);
+  /* ─── Surfaces ──────────────────────────────────────────────── */
+  --wn-bg:                   #f0f2f6;       /* page background     */
+  --wn-surface:              #ffffff;       /* card / panel        */
+  --wn-surface-raised:       #ffffff;       /* modals / dropdowns  */
+  --wn-surface-sunken:       #e8eaee;       /* inputs / code blocks*/
+  --wn-surface-hover:        #f7f8fa;
+  --wn-surface-overlay:      rgba(15, 22, 35, 0.48); /* modal scrim */
 
-  /* ─── Transitions ────────────────────────────────────── */
-  --wn-transition:      all 0.2s ease;
-  --wn-transition-slow: all 0.3s ease;
+  /* ─── Borders ───────────────────────────────────────────────── */
+  --wn-border:               #dde1ea;
+  --wn-border-light:         #eef0f4;
+  --wn-border-strong:        #b8bfcc;
+  --wn-border-focus:         var(--wn-brand-primary);
 
-  /* ─── Layout ─────────────────────────────────────────── */
-  --wn-sidebar-width:     260px;
-  --wn-sidebar-collapsed: 72px;
-  --wn-topbar-height:     64px;
-  --wn-content-max:       1400px;
+  /* ─── Text ──────────────────────────────────────────────────── */
+  --wn-text-primary:         #111827;       /* headings, body      */
+  --wn-text-secondary:       #4b5563;       /* supporting text     */
+  --wn-text-tertiary:        #9ca3af;       /* hints, placeholders */
+  --wn-text-disabled:        #c4c9d4;
+  --wn-text-inverse:         #ffffff;       /* on dark backgrounds */
+  --wn-text-link:            var(--wn-brand-primary);
+  --wn-text-link-hover:      var(--wn-brand-primary-dark);
 
-  /* ─── Z-Index Scale ──────────────────────────────────── */
-  --wn-z-base:    0;
-  --wn-z-raised:  10;
-  --wn-z-dropdown:100;
-  --wn-z-sticky:  200;
-  --wn-z-overlay: 300;
-  --wn-z-modal:   400;
-  --wn-z-toast:   500;
+  /* ─── Status — Semantic, not brand ──────────────────────────── */
+  --wn-success:              #16a34a;
+  --wn-success-light:        #22c55e;
+  --wn-success-bg:           #f0fdf4;
+  --wn-success-border:       #bbf7d0;
+  --wn-success-rgb:          22, 163, 74;
+
+  --wn-warning:              #d97706;
+  --wn-warning-light:        #f59e0b;
+  --wn-warning-bg:           #fffbeb;
+  --wn-warning-border:       #fde68a;
+  --wn-warning-rgb:          217, 119, 6;
+
+  --wn-error:                #dc2626;
+  --wn-error-light:          #ef4444;
+  --wn-error-bg:             #fef2f2;
+  --wn-error-border:         #fecaca;
+  --wn-error-rgb:            220, 38, 38;
+
+  --wn-info:                 var(--wn-brand-primary);
+  --wn-info-light:           var(--wn-brand-primary-light);
+  --wn-info-bg:              var(--wn-interactive-bg);
+  --wn-info-border:          rgba(var(--wn-brand-primary-rgb), 0.25);
+  --wn-info-rgb:             var(--wn-brand-primary-rgb);
+
+  /* ─── Announcement Priority ─────────────────────────────────── */
+  --wn-priority-urgent:      var(--wn-error);
+  --wn-priority-urgent-bg:   var(--wn-error-bg);
+  --wn-priority-important:   var(--wn-warning);
+  --wn-priority-important-bg:var(--wn-warning-bg);
+  --wn-priority-normal:      var(--wn-border);
+  --wn-priority-normal-bg:   transparent;
+
+  /* ─── Module Colors — Fixed hue rotation, brand-independent ─── */
+  /* These intentionally do NOT derive from brand to avoid conflicts */
+  --wn-module-announcements: #dc2626;
+  --wn-module-announcements-bg: #fef2f2;
+
+  --wn-module-documents:     #16a34a;
+  --wn-module-documents-bg:  #f0fdf4;
+
+  --wn-module-directory:     #0891b2;
+  --wn-module-directory-bg:  #ecfeff;
+
+  --wn-module-workflows:     #d97706;
+  --wn-module-workflows-bg:  #fffbeb;
+
+  --wn-module-innovation:    #7c3aed;
+  --wn-module-innovation-bg: #f5f3ff;
+
+  --wn-module-jobs:          #0369a1;
+  --wn-module-jobs-bg:       #f0f9ff;
+
+  --wn-module-birthdays:     #be185d;
+  --wn-module-birthdays-bg:  #fdf2f8;
+
+  --wn-module-events:        #0f766e;
+  --wn-module-events-bg:     #f0fdfa;
+
+  /* ─── Shadows ───────────────────────────────────────────────── */
+  /* Tinted shadows — feel more intentional than gray */
+  --wn-shadow-xs:   0 1px 2px rgba(17, 24, 39, 0.05);
+  --wn-shadow-sm:   0 1px 4px rgba(17, 24, 39, 0.07),
+                    0 1px 2px rgba(17, 24, 39, 0.04);
+  --wn-shadow:      0 2px 8px rgba(17, 24, 39, 0.08),
+                    0 1px 3px rgba(17, 24, 39, 0.05);
+  --wn-shadow-md:   0 4px 16px rgba(17, 24, 39, 0.10),
+                    0 2px 6px rgba(17, 24, 39, 0.06);
+  --wn-shadow-lg:   0 8px 28px rgba(17, 24, 39, 0.12),
+                    0 4px 10px rgba(17, 24, 39, 0.07);
+  --wn-shadow-xl:   0 16px 48px rgba(17, 24, 39, 0.16),
+                    0 6px 16px rgba(17, 24, 39, 0.08);
+  --wn-shadow-brand:0 4px 16px rgba(var(--wn-brand-primary-rgb), 0.24);
+
+  /* ─── Gradient ──────────────────────────────────────────────── */
+  --wn-gradient-brand: linear-gradient(
+    135deg,
+    var(--wn-brand-primary) 0%,
+    var(--wn-brand-primary-light) 100%
+  );
+  --wn-gradient-surface: linear-gradient(
+    180deg,
+    var(--wn-surface) 0%,
+    var(--wn-surface-sunken) 100%
+  );
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     TIER 3 · FIXED  (never overridden per tenant)
+  ═══════════════════════════════════════════════════════════════ */
+
+  /* ─── Typography ────────────────────────────────────────────── */
+  /* System-safe stack — no external CDN dependency for enterprise */
+  --wn-font-display:  var(--wn-brand-font-display);
+  --wn-font-ui:       'Segoe UI', system-ui, -apple-system,
+                      BlinkMacSystemFont, sans-serif;
+  --wn-font-body:     'Segoe UI', system-ui, -apple-system,
+                      BlinkMacSystemFont, sans-serif;
+  --wn-font-mono:     'Cascadia Code', 'Fira Code',
+                      'Consolas', 'Courier New', monospace;
+  --wn-font-size-base: 16px;
+
+  /* Type scale — Major Third (1.250) */
+  --wn-text-xs:       0.64rem;    /*  ~10px */
+  --wn-text-sm:       0.8rem;     /*  ~13px */
+  --wn-text-base:     1rem;       /*   16px */
+  --wn-text-md:       1.125rem;   /*   18px */
+  --wn-text-lg:       1.25rem;    /*   20px */
+  --wn-text-xl:       1.563rem;   /*   25px */
+  --wn-text-2xl:      1.953rem;   /*  ~31px */
+  --wn-text-3xl:      2.441rem;   /*  ~39px */
+
+  /* Font weights */
+  --wn-weight-regular:  400;
+  --wn-weight-medium:   500;
+  --wn-weight-semibold: 600;
+  --wn-weight-bold:     700;
+
+  /* Line heights */
+  --wn-leading-tight:   1.2;
+  --wn-leading-snug:    1.375;
+  --wn-leading-normal:  1.6;
+  --wn-leading-relaxed: 1.75;
+
+  /* Letter spacing */
+  --wn-tracking-tight:  -0.025em;
+  --wn-tracking-normal:  0em;
+  --wn-tracking-wide:    0.025em;
+  --wn-tracking-wider:   0.06em;
+  --wn-tracking-caps:    0.1em;
+
+  /* ─── Spacing — 4px base grid ───────────────────────────────── */
+  --wn-space-1:    0.25rem;   /*  4px */
+  --wn-space-2:    0.5rem;    /*  8px */
+  --wn-space-3:    0.75rem;   /* 12px */
+  --wn-space-4:    1rem;      /* 16px */
+  --wn-space-5:    1.25rem;   /* 20px */
+  --wn-space-6:    1.5rem;    /* 24px */
+  --wn-space-8:    2rem;      /* 32px */
+  --wn-space-10:   2.5rem;    /* 40px */
+  --wn-space-12:   3rem;      /* 48px */
+  --wn-space-16:   4rem;      /* 64px */
+  --wn-space-20:   5rem;      /* 80px */
+
+  /* Legacy aliases — keep for backward compat during migration */
+  --wn-space-xs:  var(--wn-space-1);
+  --wn-space-sm:  var(--wn-space-2);
+  --wn-space-md:  var(--wn-space-4);
+  --wn-space-lg:  var(--wn-space-6);
+  --wn-space-xl:  var(--wn-space-8);
+  --wn-space-2xl: var(--wn-space-12);
+
+  /* ─── Border Radius ──────────────────────────────────────────── */
+  --wn-radius-xs:   2px;
+  --wn-radius-sm:   4px;
+  --wn-radius:      6px;      /* inputs, small components         */
+  --wn-radius-md:   8px;      /* buttons, badges                  */
+  --wn-radius-lg:   12px;     /* cards, panels                    */
+  --wn-radius-xl:   16px;     /* modals, large surfaces           */
+  --wn-radius-2xl:  24px;     /* hero cards, feature panels       */
+  --wn-radius-full: 9999px;   /* pills, avatars                   */
+
+  /* ─── Layout ─────────────────────────────────────────────────── */
+  --wn-sidebar-width:        260px;
+  --wn-sidebar-collapsed:    64px;
+  --wn-topbar-height:        60px;
+  --wn-content-max:          1400px;     /* max for data-heavy pages */
+  --wn-content-comfortable:  1080px;     /* max for reading pages    */
+  --wn-content-narrow:       720px;      /* max for forms, articles  */
+  --wn-content-padding:      var(--wn-space-8);
+
+  /* ─── Z-Index Scale ──────────────────────────────────────────── */
+  --wn-z-base:       0;
+  --wn-z-raised:     10;
+  --wn-z-sticky:     100;
+  --wn-z-dropdown:   200;
+  --wn-z-overlay:    300;
+  --wn-z-modal:      400;
+  --wn-z-popover:    450;
+  --wn-z-toast:      500;
+  --wn-z-tooltip:    600;
+
+  /* ─── Motion ─────────────────────────────────────────────────── */
+  --wn-duration-instant:  50ms;
+  --wn-duration-fast:     100ms;
+  --wn-duration-normal:   200ms;
+  --wn-duration-slow:     300ms;
+  --wn-duration-slower:   500ms;
+
+  --wn-ease-default:    cubic-bezier(0.16, 1, 0.3, 1);   /* snappy out */
+  --wn-ease-in:         cubic-bezier(0.4, 0, 1, 1);
+  --wn-ease-out:        cubic-bezier(0, 0, 0.2, 1);
+  --wn-ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+  --wn-ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1); /* subtle bounce */
+
+  --wn-transition:       var(--wn-duration-normal) var(--wn-ease-default);
+  --wn-transition-fast:  var(--wn-duration-fast) var(--wn-ease-default);
+  --wn-transition-slow:  var(--wn-duration-slow) var(--wn-ease-default);
+
+  /* ─── Backdrop ───────────────────────────────────────────────── */
+  --wn-blur-sm:     blur(4px);
+  --wn-blur:        blur(8px);
+  --wn-blur-lg:     blur(16px);
+  --wn-blur-xl:     blur(24px);
+
 }
 
-/* ─── Dark mode support (future) ────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════════
+   DARK MODE
+   Activated via: <html data-theme="dark">  or  data-theme="auto"
+═══════════════════════════════════════════════════════════════════ */
+
+[data-theme="dark"],
+[data-theme="auto"] {
+
+  /* Surfaces */
+  --wn-bg:                 #0d1117;
+  --wn-surface:            #161b27;
+  --wn-surface-raised:     #1e2433;
+  --wn-surface-sunken:     #0a0e17;
+  --wn-surface-hover:      #1c2130;
+  --wn-surface-overlay:    rgba(0, 0, 0, 0.64);
+
+  /* Borders */
+  --wn-border:             #2a3044;
+  --wn-border-light:       #1e2433;
+  --wn-border-strong:      #3d4760;
+
+  /* Text */
+  --wn-text-primary:       #e8ecf4;
+  --wn-text-secondary:     #8b95aa;
+  --wn-text-tertiary:      #4a5568;
+  --wn-text-disabled:      #2d3748;
+
+  /* Interactive — slightly brighter in dark mode */
+  --wn-brand-primary:        #3b82f6;
+  --wn-brand-primary-dark:   #2563eb;
+  --wn-brand-primary-light:  #60a5fa;
+  --wn-brand-primary-rgb:    59, 130, 246;
+
+  --wn-interactive-bg:       rgba(59, 130, 246, 0.12);
+  --wn-interactive-bg-hover: rgba(59, 130, 246, 0.20);
+
+  /* Sidebar stays dark — same as light mode branded sidebar */
+  --wn-brand-sidebar-bg:         #0a0e17;
+  --wn-brand-sidebar-text:       #8b95aa;
+  --wn-brand-sidebar-text-muted: #3d4760;
+
+  /* Status backgrounds — deeper in dark */
+  --wn-success-bg:         #052e16;
+  --wn-success-border:     #14532d;
+  --wn-warning-bg:         #1c1004;
+  --wn-warning-border:     #451a03;
+  --wn-error-bg:           #1c0404;
+  --wn-error-border:       #450a0a;
+
+  /* Shadows — more diffuse in dark mode */
+  --wn-shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.3);
+  --wn-shadow-sm:   0 1px 4px rgba(0, 0, 0, 0.4),
+                    0 1px 2px rgba(0, 0, 0, 0.2);
+  --wn-shadow:      0 2px 8px rgba(0, 0, 0, 0.4),
+                    0 1px 3px rgba(0, 0, 0, 0.2);
+  --wn-shadow-md:   0 4px 16px rgba(0, 0, 0, 0.45),
+                    0 2px 6px rgba(0, 0, 0, 0.25);
+  --wn-shadow-lg:   0 8px 28px rgba(0, 0, 0, 0.5),
+                    0 4px 10px rgba(0, 0, 0, 0.3);
+  --wn-shadow-xl:   0 16px 48px rgba(0, 0, 0, 0.6),
+                    0 6px 16px rgba(0, 0, 0, 0.35);
+  --wn-shadow-brand:0 4px 20px rgba(59, 130, 246, 0.30);
+
+}
+
+/* Respect OS preference when set to auto */
 @media (prefers-color-scheme: dark) {
   [data-theme="auto"] {
-    --wn-bg:           #121212;
-    --wn-surface:      #1e1e1e;
-    --wn-surface-hover:#252525;
-    --wn-border:       #333333;
-    --wn-border-light: #2a2a2a;
-    --wn-text-primary:  #f5f5f5;
-    --wn-text-secondary:#b0b0b0;
-    --wn-text-hint:     #707070;
+    /* Inherits [data-theme="dark"] above */
   }
 }
 
-[data-theme="dark"] {
-  --wn-bg:           #121212;
-  --wn-surface:      #1e1e1e;
-  --wn-surface-hover:#252525;
-  --wn-border:       #333333;
-  --wn-border-light: #2a2a2a;
-  --wn-text-primary:  #f5f5f5;
-  --wn-text-secondary:#b0b0b0;
-  --wn-text-hint:     #707070;
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wn-duration-instant:  0ms;
+    --wn-duration-fast:     0ms;
+    --wn-duration-normal:   0ms;
+    --wn-duration-slow:     0ms;
+    --wn-duration-slower:   0ms;
+    --wn-ease-spring:       linear;
+  }
 }

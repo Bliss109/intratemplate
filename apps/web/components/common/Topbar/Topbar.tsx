@@ -2,6 +2,7 @@
 // apps/web/components/common/Topbar/Topbar.tsx
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   FiSearch, FiBell, FiUser,
@@ -98,7 +99,7 @@ export function Topbar() {
                     🎂
                   </div>
                   <div className={styles.notifContent}>
-                    <p>It's Sarah Mwangi's birthday today!</p>
+                    <p>It&apos;s Sarah Mwangi&apos;s birthday today!</p>
                     <span>Today</span>
                   </div>
                 </div>
@@ -123,10 +124,13 @@ export function Topbar() {
             }}
           >
             {MOCK_USER.avatar ? (
-              <img
+              <Image
                 src={MOCK_USER.avatar}
                 alt={MOCK_USER.name}
                 className={styles.userAvatar}
+                width={36}
+                height={36}
+                unoptimized
               />
             ) : (
               <div className={styles.userInitials}>

@@ -1,10 +1,17 @@
 // apps/web/app/layout.tsx
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import { headers } from 'next/headers';
-import { getTenantConfig, getTenantSlugFromHeaders, generateThemeStyle } from '@/lib/tenant';
+import type { CSSProperties } from 'react';
+import { getTenantConfig, getTenantSlugFromHeaders, generateThemeCssVariables } from '@/lib/tenant';
 import { TenantProvider } from '../components/providers/TenantProvider';
 import '@/styles/globals.css';
 import '@/styles/theme.css';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap'
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const headersList = headers();
@@ -36,27 +43,11 @@ export default async function RootLayout({
   const resolvedTenant = tenant || (await getTenantConfig('demo'))!;
 
   // Generate CSS variables for this tenant's theme
-  const themeVars = generateThemeStyle(resolvedTenant);
+  const themeVars = generateThemeCssVariables(resolvedTenant) as CSSProperties;
 
   return (
-    <html lang={resolvedTenant.company.locale}>
-      <head>
-        {/* Inject tenant CSS variables at root */}
-        <style>{`:root { ${themeVars} }`}</style>
-
-        {/* Google Fonts - Inter */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
+    <html lang={resolvedTenant.company.locale} style={themeVars}>
+      <body className={inter.className}>
         <TenantProvider tenant={resolvedTenant}>
           {children}
         </TenantProvider>
